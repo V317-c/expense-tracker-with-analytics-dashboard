@@ -49,4 +49,5 @@ expenses/
 | `/export/csv/` | CSV download |
 
 ## Screenshots
-_Add screenshots of the dashboard here._
+<img width="1112" height="912" alt="image" src="https://github.com/user-attachments/assets/e891fa4c-99d1-4fed-b58a-7a6c16a7cb63" />
+
