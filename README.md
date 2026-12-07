@@ -26,10 +26,6 @@ python manage.py runserver
 ```
 Open http://127.0.0.1:8000, register an account (default categories are created automatically).
 
-## Run tests
-```bash
-python manage.py test
-```
 
 ## Project structure
 ```
