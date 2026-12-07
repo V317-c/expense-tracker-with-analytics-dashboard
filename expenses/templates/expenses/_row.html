@@ -1,0 +1,10 @@
+<tr data-id="{{ e.id }}">
+  <td>{{ e.date|date:"d M Y" }}</td>
+  <td>{{ e.category.name|default:"—" }}</td>
+  <td class="text-end">₹{{ e.amount }}</td>
+  <td>{{ e.note }}</td>
+  <td class="text-end">
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'edit_expense' e.id %}">Edit</a>
+    <button class="btn btn-sm btn-outline-danger btn-delete" data-url="{% url 'delete_expense' e.id %}">Delete</button>
+  </td>
+</tr>

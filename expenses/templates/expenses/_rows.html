@@ -1,0 +1,3 @@
+{% for e in expenses %}{% include "expenses/_row.html" %}{% empty %}
+<tr class="empty-row"><td colspan="5" class="text-center text-muted py-4">No expenses found.</td></tr>
+{% endfor %}

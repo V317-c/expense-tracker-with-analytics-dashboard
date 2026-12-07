@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<div id="alerts"></div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100"><div class="card-body text-center">
+      <div class="text-muted small">This month's spending</div>
+      <div class="display-6 fw-bold" id="month-total">₹0</div>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <div class="text-muted small text-center">By category (this month)</div>
+      <canvas id="pieChart" height="160"></canvas>
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <div class="text-muted small text-center">Monthly trend</div>
+      <canvas id="lineChart" height="160"></canvas>
+    </div></div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="card shadow-sm mb-3"><div class="card-body">
+      <h5>Add expense</h5>
+      <form id="expense-form" action="{% url 'add_expense' %}" method="post">
+        {% csrf_token %}
+        <div class="mb-2"><label class="form-label small">Category</label>{{ form.category }}</div>
+        <div class="mb-2"><label class="form-label small">Amount</label>{{ form.amount }}</div>
+        <div class="mb-2"><label class="form-label small">Date</label>{{ form.date }}</div>
+        <div class="mb-2"><label class="form-label small">Note</label>{{ form.note }}</div>
+        <div id="form-errors" class="text-danger small mb-2"></div>
+        <button class="btn btn-primary w-100">Add</button>
+      </form>
+    </div></div>
+
+    <div class="card shadow-sm"><div class="card-body">
+      <h5>Monthly budget</h5>
+      <form id="budget-form" action="{% url 'set_budget' %}" method="post" class="row g-2">
+        {% csrf_token %}
+        <div class="col-12">
+          <select name="category" class="form-select form-select-sm">
+            {% for c in categories %}<option value="{{ c.id }}">{{ c.name }}{% if c.monthly_budget %} (₹{{ c.monthly_budget }}){% endif %}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-8"><input name="budget" type="number" step="0.01" min="0" class="form-control form-control-sm" placeholder="Budget (blank clears)"></div>
+        <div class="col-4"><button class="btn btn-sm btn-outline-primary w-100">Set</button></div>
+      </form>
+    </div></div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card shadow-sm"><div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="m-0">Expenses</h5>
+        <a id="export-link" class="btn btn-sm btn-outline-success" href="{% url 'export_csv' %}">Export CSV</a>
+      </div>
+      <div class="row g-2 mb-3" id="filters">
+        <div class="col-md-3">
+          <select id="f-category" class="form-select form-select-sm">
+            <option value="">All categories</option>
+            {% for c in categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-md-3"><input id="f-from" type="date" class="form-control form-control-sm"></div>
+        <div class="col-md-3"><input id="f-to" type="date" class="form-control form-control-sm"></div>
+        <div class="col-md-3"><input id="f-q" type="search" class="form-control form-control-sm" placeholder="Search..."></div>
+      </div>
+      <div class="small text-muted mb-2">Filtered total: <strong id="filtered-total"></strong></div>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle" id="expense-table">
+          <thead><tr><th>Date</th><th>Category</th><th class="text-end">Amount</th><th>Note</th><th></th></tr></thead>
+          <tbody>{% include "expenses/_rows.html" %}</tbody>
+        </table>
+      </div>
+    </div></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+  window.URLS = {
+    list: "{% url 'expense_list' %}",
+    summary: "{% url 'summary' %}",
+    export: "{% url 'export_csv' %}"
+  };
+</script>
+<script src="{% static 'expenses/app.js' %}"></script>
+{% endblock %}
